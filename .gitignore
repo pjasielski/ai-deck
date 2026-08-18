@@ -219,3 +219,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI Deck — generated presentations
+output/*.html
+# ...except the committed demo, so the result is visible without running anything
+!output/example-presentation.html

@@ -44,3 +44,13 @@
 - ⚠️ ISSUE: `components/slides/` and `components/nav/` are empty on disk despite being documented — layouts/nav need extraction, not porting
 - ⚠️ ISSUE: requirements' Phase 1 is multi-day; demo-today needs ~20% of it, hence M01
 - ✅ STRENGTH: config format is production-validated; `maestro-intro-presentation.md` is reusable as demo input and regression fixture
+
+## M01 execution (2026-08-18)
+
+✓ Plan restructured per user comments: `deck draft` + `@agent` folded into M01; versions renumbered 0.1→0.2→0.3→0.4→1.0; layout/nav extraction dropped to P2; component authoring guide added as M02.09
+✓ Logo blocker resolved — Maestro assets found at `/Users/piotr/Projects/maestro/assets/` (mark + wordmark)
+✓ All 8 M01 tasks done; demo deck built and visually verified
+✓ Report: `04_implementation-report.md`
+
+⚠️ `deck draft` is specified but unexercised — the round-trip is untested
+⚠️ Demo output was assembled by following the command file in-session, not by a cold agent run

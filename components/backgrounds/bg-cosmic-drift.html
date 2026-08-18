@@ -1,0 +1,215 @@
+<!--
+  Component: Background — Cosmic Drift (DEFAULT)
+  Config key: background: cosmic-drift
+  Description: Stars rotate together in unison around a central point, like
+    the real night sky. All stars share the same angular velocity — the field
+    feels like a slowly turning dome. Includes nebula glows and occasional
+    shooting stars.
+  Use: The default background. Most natural-looking night sky. Calm, cinematic.
+
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  ESTABLISHED DEFAULTS — DO NOT MODIFY WITHOUT VISUAL TESTING   ║
+  ╠══════════════════════════════════════════════════════════════════╣
+  ║                                                                ║
+  ║  Rotation center:  cx = width * 0.55,  cy = height * 0.35     ║
+  ║  Rotation speed:   0.000056 rad/frame (~0.19°/s at 60fps)     ║
+  ║  Distribution:     circular, sqrt(random) for even density     ║
+  ║                                                                ║
+  ║  STAR TIERS:                                                   ║
+  ║  ┌──────────┬───────┬────────────┬────────────┬──────────────┐ ║
+  ║  │ Tier     │ Count │ Radius     │ Alpha      │ Twinkle      │ ║
+  ║  ├──────────┼───────┼────────────┼────────────┼──────────────┤ ║
+  ║  │ Small    │  400  │ 0.8–1.2    │ 0.30–0.50  │ 50% of them  │ ║
+  ║  │ Medium   │   80  │ 1.2–1.8    │ 0.40–0.65  │ None         │ ║
+  ║  │ Bright   │   12  │ 1.6–2.1    │ 0.70–0.80  │ None         │ ║
+  ║  └──────────┴───────┴────────────┴────────────┴──────────────┘ ║
+  ║                                                                ║
+  ║  ONLY small stars twinkle (50% of them). Medium & bright are   ║
+  ║  steady. Stars > 1px get a soft halo (2.5× radius, 8% alpha). ║
+  ║                                                                ║
+  ║  Colored stars: blue (91,98,255) or violet (167,139,250).      ║
+  ║  Small: 15% colored, Medium: 25%, Bright: 40%.                ║
+  ║                                                                ║
+  ║  3 nebula glows rotate with the field + gentle drift.          ║
+  ║  Shooting stars spawn every ~2.5s (independent of rotation).   ║
+  ╚══════════════════════════════════════════════════════════════════╝
+-->
+
+<style>
+.cosmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+#stars { position: absolute; inset: 0; }
+</style>
+
+<div class="cosmos"><canvas id="stars"></canvas></div>
+
+<script>
+(function(){
+  const c=document.getElementById('stars'),ctx=c.getContext('2d');
+  let w,h,stars=[],shooters=[],nebulas=[];
+
+  // Rotation center — slightly above and right of screen center for natural feel
+  let cx,cy;
+  const rotSpeed=0.000056; // radians per frame (~0.19° per second at 60fps)
+
+  function resize(){
+    w=c.width=window.innerWidth;h=c.height=window.innerHeight;
+    cx=w*.55; cy=h*.35;
+    initStars();initNebulas();
+  }
+
+  function initStars(){
+    stars=[];
+    // Radius = farthest screen corner from rotation center + margin
+    const maxR=Math.hypot(Math.max(cx,w-cx),Math.max(cy,h-cy))+60;
+
+    function rndCircle(){
+      const a=Math.random()*Math.PI*2;
+      const d=Math.sqrt(Math.random())*maxR;
+      return {ox:Math.cos(a)*d, oy:Math.sin(a)*d};
+    }
+
+    // Small stars — bulk of the sky, half twinkle
+    for(let i=0;i<400;i++){
+      const isColored=Math.random()>.85;
+      const p=rndCircle();
+      stars.push({
+        ox:p.ox, oy:p.oy,
+        r: Math.random()*.4+.8,
+        baseA: Math.random()*.2+.3,
+        twinkle:Math.random()<.5,
+        phase:Math.random()*Math.PI*2,
+        speed:Math.random()*.0005+.0003,
+        color:isColored?(Math.random()>.4?'91,98,255':'167,139,250'):'255,255,255'
+      });
+    }
+
+    // Medium stars — steady
+    for(let i=0;i<80;i++){
+      const isColored=Math.random()>.75;
+      const p=rndCircle();
+      stars.push({
+        ox:p.ox, oy:p.oy,
+        r: Math.random()*.6+1.2,
+        baseA: Math.random()*.3+.4,
+        twinkle:false,
+        phase:Math.random()*Math.PI*2,
+        speed:Math.random()*.0003+.0002,
+        color:isColored?(Math.random()>.4?'91,98,255':'167,139,250'):'255,255,255'
+      });
+    }
+
+    // Bright stars — a handful, steady, slightly larger with soft halo
+    for(let i=0;i<12;i++){
+      const isColored=Math.random()>.6;
+      const p=rndCircle();
+      stars.push({
+        ox:p.ox, oy:p.oy,
+        r: Math.random()*.5+1.6,
+        baseA: Math.random()*.1+.7,
+        twinkle:false,
+        phase:Math.random()*Math.PI*2,
+        speed:0,
+        color:isColored?(Math.random()>.5?'91,98,255':'167,139,250'):'255,255,255'
+      });
+    }
+  }
+
+  function initNebulas(){
+    nebulas=[
+      {ox:-w*.3,oy:h*.1,r:280,color:'46,53,255',a:.035,phase:0},
+      {ox:w*.25,oy:-h*.15,r:220,color:'124,58,237',a:.04,phase:2},
+      {ox:0,oy:h*.35,r:200,color:'91,98,255',a:.025,phase:4},
+    ];
+  }
+
+  function spawnShooter(){
+    shooters.push({
+      x:Math.random()*w*.7+w*.1,
+      y:Math.random()*h*.35,
+      vx:4+Math.random()*6,
+      vy:1.5+Math.random()*3,
+      life:1,
+      len:50+Math.random()*80
+    });
+  }
+
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+
+    const angle=t*rotSpeed;
+    const cosA=Math.cos(angle);
+    const sinA=Math.sin(angle);
+
+    // Nebula glows — rotate with the field
+    for(const n of nebulas){
+      const rx=n.ox*cosA-n.oy*sinA+cx;
+      const ry=n.ox*sinA+n.oy*cosA+cy;
+      // Add gentle drift on top
+      const dx=Math.sin(t*.0003+n.phase)*40;
+      const dy=Math.cos(t*.00025+n.phase)*30;
+      const g=ctx.createRadialGradient(rx+dx,ry+dy,0,rx+dx,ry+dy,n.r);
+      g.addColorStop(0,`rgba(${n.color},${n.a*1.4})`);
+      g.addColorStop(.5,`rgba(${n.color},${n.a*.5})`);
+      g.addColorStop(1,`rgba(${n.color},0)`);
+      ctx.fillStyle=g;
+      ctx.fillRect(0,0,w,h);
+    }
+
+    // Stars — all rotate together
+    for(const s of stars){
+      const x=s.ox*cosA-s.oy*sinA+cx;
+      const y=s.ox*sinA+s.oy*cosA+cy;
+
+      // Skip stars outside visible area (with margin)
+      if(x<-20||x>w+20||y<-20||y>h+20) continue;
+
+      let a=s.baseA;
+      if(s.twinkle){
+        a*=Math.sin(t*s.speed*1000+s.phase)*.4+.6;
+      }
+
+      ctx.beginPath();
+      ctx.arc(x,y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${s.color},${a})`;
+      ctx.fill();
+
+      if(s.r>1){
+        ctx.beginPath();
+        ctx.arc(x,y,s.r*2.5,0,Math.PI*2);
+        ctx.fillStyle=`rgba(${s.color},${a*.08})`;
+        ctx.fill();
+      }
+    }
+
+    // Shooting stars (independent of rotation)
+    for(let i=shooters.length-1;i>=0;i--){
+      const sh=shooters[i];
+      sh.x+=sh.vx;sh.y+=sh.vy;sh.life-=.012;
+      if(sh.life<=0){shooters.splice(i,1);continue}
+      const tl=sh.len*sh.life;
+      const nx=sh.vx/Math.hypot(sh.vx,sh.vy);
+      const ny=sh.vy/Math.hypot(sh.vx,sh.vy);
+      const g=ctx.createLinearGradient(sh.x,sh.y,sh.x-nx*tl,sh.y-ny*tl);
+      g.addColorStop(0,`rgba(255,255,255,${sh.life*.8})`);
+      g.addColorStop(.3,`rgba(167,139,250,${sh.life*.35})`);
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.beginPath();
+      ctx.moveTo(sh.x,sh.y);
+      ctx.lineTo(sh.x-nx*tl,sh.y-ny*tl);
+      ctx.strokeStyle=g;ctx.lineWidth=1.8;ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(sh.x,sh.y,1.8,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${sh.life})`;
+      ctx.fill();
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  requestAnimationFrame(draw);
+  window.addEventListener('resize',resize);
+  setInterval(()=>{if(Math.random()>.4)spawnShooter()},2500);
+  setTimeout(spawnShooter,1200);
+})();
+</script>

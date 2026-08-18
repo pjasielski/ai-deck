@@ -1,0 +1,37 @@
+/* theme: cosmic
+   Dark, animated theme with canvas starfield and gradient accents.
+   These tokens are injected into the output's <style> block at build time,
+   replacing the defaults in templates/presentation.html.
+
+   Users override --primary and --secondary via `accent:` / `accent-secondary:`
+   in config frontmatter. Everything else is derived from the theme.
+*/
+:root{
+  /* Primary accent — links, subtitles, nav wordmark, gradient start */
+  --primary:#2E35FF;
+  --primary-light:#5B62FF;
+  --primary-deep:#1A1FCC;
+
+  /* Secondary accent — gradients, section tags */
+  --secondary:#7C3AED;
+  --secondary-light:#A78BFA;
+  --secondary-deep:#5B21B6;
+
+  /* Energy accent — gradient endpoints, hover highlights */
+  --energy:#E8FF00;
+
+  /* Surfaces */
+  --bg-deep:#06061A;
+  --bg-elevated:#0C0C28;
+  --surface:#111136;
+
+  /* Text */
+  --text:#FFFFFF;
+  --text-muted:#9898B0;
+  --text-subtle:#4A4A6A;
+
+  /* Structure */
+  --border:rgba(255,255,255,.06);
+  --f:'Inter',system-ui,-apple-system,sans-serif;
+  --max:1100px;
+}

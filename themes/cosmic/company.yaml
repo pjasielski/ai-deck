@@ -1,0 +1,24 @@
+# Default company information for the cosmic theme.
+# Used for the nav wordmark, closing slide, and footer.
+# Override any field in your config's frontmatter, or edit this file
+# once to make your own details the default for every deck.
+
+company:
+  name: Maestro
+  website: https://github.com/pjasielski/maestro
+  email: hello@example.com
+  location: Remote
+
+footer:
+  copyright: "© {year} {company}."
+  website_display: "{website}"
+
+closing:
+  headline: "Let's build *what's next.*"
+  subtext: "Thank you for your time."
+  cta_primary:
+    label: Get in Touch
+    url: "#"
+  cta_secondary:
+    label: Learn More
+    url: "#"
