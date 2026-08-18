@@ -1,0 +1,9 @@
+I want to start building the AI Deck framework that will be later incorporated into the Maestro framework. However, I had multiple sessions in different projects regarding this, so I need to reconcile all of the approaches and build something that is coherent and functional. There are already some files created in this repository, like `PRD.md` and `SDD.md`, and they can be useful, but I have a bit newer version that we need to compare it to - an entire session in the Maestro-HQ project: /Users/piotr/Projects/maestro-hq/.sessions/006-deck-builder
+
+We also need to keep in mind that the approach in Maestro changed a little bit: now we don't have PRD but REQUIREMENTS.md, and now SDD but DESIGN.md.
+
+The very original project I was working on was something I've done for a company that I was employed at. At some point, I decided to build a functional presentation building framework. I actually want to expand that to websites as well. Here is the original. We can probably use some of the assets that I created there, like templates and backgrounds. However, we need to keep in mind we cannot use the logos that are present there from BlueLabel, PwC, and Vstorm. These are companies that I worked on. What we can use is the logo from Maestro (as default and an example), which is my framework: /Users/piotr/Projects/Presentations
+
+I want to show another developer how this framework works, so I need a functional version quite soon, preferably today. I want you to reconcile the documentation for requirements and design and then prepare a plan according to Maestro `/mae-plan`
+
+Flag on the potential issues of the reconciliation. What I need quickly is a simple working version. It doesn't need to be perfect, but it needs to be working for another developer to try it out. I want to do this on a separate branch that, if it fails, I could delete. You need to create a branch for this mock version, however we call it.

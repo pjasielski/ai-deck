@@ -1,9 +1,10 @@
-# SDD: AI Deck — Technical Architecture
+# DESIGN: AI Deck — Technical Architecture
 
-**Date:** 2026-06-09
-**Version:** v1
-**Status:** Draft
-**PRD:** docs/PRD.md
+**Date:** 2026-08-18 (reconciled; originally 2026-06-09 as `docs/SDD.md`)
+**Version:** v1.1
+**Status:** Reconciled
+**Requirements:** docs/02-requirements/REQUIREMENTS.md
+**Reconciliation notes:** `.sessions/01-reconciliation/02_reconciliation-report.md`
 
 ---
 
@@ -285,13 +286,32 @@ ai-deck/
 ├── output/                         # Generated presentations (gitignored)
 │
 ├── docs/                           # Documentation
-│   ├── PRD.md                      # Product requirements
-│   └── SDD.md                      # This document
+│   ├── 02-requirements/REQUIREMENTS.md  # Product requirements
+│   └── 03-design/DESIGN.md              # This document
 │
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
+
+### Port status of prototype assets
+
+Verified against `/Users/piotr/Projects/Presentations` on 2026-08-18. The inventory above is the *target* structure; not all of it can be copied.
+
+| Asset | Exists in prototype? | Effort |
+|---|---|---|
+| `bg-cosmic-drift.html` (215 lines) | ✅ Yes, self-contained | Direct port + CSS var rename |
+| `bg-cosmic-dust.html` / `bg-cosmic-twinkle.html` | ✅ Yes, self-contained | Direct port + CSS var rename |
+| `sep-gradient.html` (from `sep-blue-violet`/`sep-full-gradient`) | ✅ Yes (18 lines each) | Direct port + rename |
+| `templates/presentation.html` | ✅ Yes (518 lines) | Port + scrub 29 brand references |
+| **`layouts/*.html` (6 files)** | ❌ **No — directory is empty** | **Extract from inline template markup** |
+| **`nav/nav-pill.html`, `nav-dots.html`** | ❌ **No — directory is empty** | **Extract `nav{...}` CSS/JS from template** |
+| `themes/*/colors.css` | ~ Partial (`assets/brand/colors.css`, brand-named) | Retoken to semantic names |
+| `themes/*/company.yaml` | ~ Partial (BlueLabel data) | Replace wholesale |
+| **Logo (Maestro default)** | ❌ **No — only BlueLabel/PwC logos exist** | **Must be supplied or generated** |
+| Example config | ✅ `config/maestro-intro-presentation.md` | Scrub `logo: vstorm-logo`, reuse as demo + fixture |
+
+**Consequence:** layouts and navigation are *extraction* work, not porting. For Phase 0 they may remain inline in the template; the extraction is a Phase 1 refactor.
 
 ### Key files explained
 
@@ -406,6 +426,18 @@ Each command file (`.md`) contains:
 
 The command file is the "brain" of the operation — it tells the AI tool exactly what to do, step by step, with explicit guardrails against hallucination (especially for CSS/JS components).
 
+### 7.1b Build Modes
+
+Carried forward from `maestro-hq/.sessions/006-deck-builder/02_architecture-and-handoff.md` §1. These are outcomes of the same pipeline, not separate code paths:
+
+| Mode | When | AI involvement |
+|---|---|---|
+| **Deterministic** | Config has no `@agent` directives, Python available (Phase 2+) | None — zero tokens |
+| **Hybrid** | Some slides carry `@agent`, Python available (Phase 2+) | Only the `@agent` slides |
+| **Full agentic** | No Python, or `deck draft` | Whole assembly / whole draft |
+
+Phase 0 and Phase 1 ship full agentic only. The mode distinction becomes real when Phase 2 adds scripts.
+
 ### 7.2 Build Command — Assembly Steps
 
 The `deck-build.md` command instructs the AI tool to:
@@ -484,7 +516,18 @@ If invoked within an active Maestro session, auto-include:
 The user can override with explicit source files.
 ```
 
-### 8.3 Future: Direct Command Adoption
+### 8.3 Context Modes
+
+Resolved from `maestro-hq/.sessions/006-deck-builder/03_process-and-next-steps.md` §7:
+
+| Mode | Trigger | Behaviour |
+|---|---|---|
+| **Session-aware** | Invoked inside an active Maestro session | Auto-populates draft context from session artifacts, `DECISIONS.md`, and recent git activity |
+| **Standalone** | Invoked outside a session, or with explicit file arguments | Uses only the source files the user names |
+
+Both modes always accept user overrides — additional instructions, a specific focus ("last week's progress"), or audience targeting. Explicit source files take precedence over auto-detected context.
+
+### 8.4 Future: Direct Command Adoption
 
 If Maestro evolves to support namespaced command discovery, AI Deck commands could be exposed directly as `deck build` / `deck draft` without the `mae-` prefix. This requires Maestro to:
 1. Know about installed capabilities (like ai-deck)
@@ -503,6 +546,8 @@ This is a Maestro framework feature, not an AI Deck concern. For now, `/mae-deck
 | 3 | How should `deck fix` work? | Command design | Design decision | Recommendation: user opens the generated HTML, describes what to change, AI tool edits the HTML directly. No re-assembly from config. |
 | 4 | Should the draft command generate `@agent` instructions automatically, or leave all slides as plain Markdown? | Draft command design | Design decision | Recommendation: auto-generate `@agent` on slides that would benefit (data visualization, key messages). User edits before build. |
 | 5 | Logo handling for the clean theme — should it use the same orbital animation, or just a static placement? | Theme implementation | Design decision | Recommendation: static placement for clean. The orbit is a cosmic-specific visual. |
+| 6 | **What ships as the default logo?** No Maestro logo exists in the prototype (only BlueLabel/PwC, both unusable). | M01.03 assets | **Piotr** | Options: (a) supply a Maestro SVG, (b) generate a neutral geometric placeholder mark. Recommendation: (b) for the repo default, (a) additionally as the example theme. |
+| 7 | Should layouts/nav be extracted into component files for Phase 0, or left inline in the template? | M01 scope | Design decision | Recommendation: leave inline for Phase 0 (demo speed); extract in Phase 1. Extraction is real work, not a port — see §5 port status. |
 
 ---
 

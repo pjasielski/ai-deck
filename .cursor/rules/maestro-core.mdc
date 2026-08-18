@@ -1,0 +1,11 @@
+---
+alwaysApply: true
+---
+# Maestro Framework — Core Rules
+
+Read `MAESTRO.md` at the project root before responding to any delivery-related request.
+Follow all rules in MAESTRO.md. Key rules:
+- Save every substantive response as a numbered file in the current session folder
+- Use flags (CONSISTENCY:, GAP:, UNCLEAR:) when appropriate
+- On new chat: read HANDOFF.md, check .sessions/ for highest-numbered folder, greet user
+- Output standard: lead with answer, no filler, tables for comparisons

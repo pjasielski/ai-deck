@@ -1,8 +1,11 @@
-# PRD: AI Deck — AI-Powered Presentation Builder
+# REQUIREMENTS: AI Deck — AI-Powered Presentation Builder
 
-**Date:** 2026-06-09
-**Version:** v1
-**Status:** Draft
+**Date:** 2026-08-18 (reconciled; originally 2026-06-09 as `docs/PRD.md`)
+**Version:** v1.1
+**Status:** Reconciled
+**Design:** docs/03-design/DESIGN.md
+**Sources:** `maestro-hq/.sessions/006-deck-builder/*`, prototype at `/Users/piotr/Projects/Presentations`
+**Reconciliation notes:** `.sessions/01-reconciliation/02_reconciliation-report.md`
 
 ---
 
@@ -246,6 +249,7 @@ AI Deck enables users to go from source material to a polished, single-file HTML
 
 | Phase | What ships | Key outcome |
 |---|---|---|
+| **Phase 0: Demo** | `deck build` only, cosmic theme, 3 layouts, 1 background, 1 worked example | A second developer can clone the branch and produce a presentation the same day |
 | **Phase 1: Working Pipeline** | `deck build` + `deck draft` + `@agent` slide support + cosmic theme (scrubbed) | Users can go from source material to a polished presentation using their AI tool |
 | **Phase 2: Deterministic Optimization** | Python scripts for structural assembly + auto-detection | Developers with Python get faster, cheaper, more reproducible builds |
 | **Phase 3: Maestro Integration** | `/mae-deck` wrapper + Maestro install hook | Seamless integration for Maestro users |
@@ -274,5 +278,17 @@ AI Deck enables users to go from source material to a polished, single-file HTML
 **Notes:**
 - Distribution model: phased approach — pure agentic first (Phase 1), deterministic scripts added (Phase 2), optional pip if demand justifies (future)
 - The brand scrub requires a separate private checklist (not in this document) with specific find-and-replace instructions from the prototype
-- Maestro could potentially adopt `deck` commands directly without the `mae-` prefix — this is an integration design question for the SDD
+- Maestro could potentially adopt `deck` commands directly without the `mae-` prefix — this is an integration design question for DESIGN.md
 - Multi-provider direct API support deferred to Phase 4+; v1 is tool-agnostic via command files
+
+**Reconciliation deltas applied 2026-08-18:**
+- Renamed from `docs/PRD.md`; Phase 0 (demo) added ahead of Phase 1
+- Name resolved to **AI Deck** (not "Presently" — taken on PyPI); CLI verb `deck`
+- Distribution: **no pip**. Files + command files only, matching Maestro's install model
+- Agentic layer: user's **subscription-based AI tool**, not direct API calls (reverses the session-006 recommendation per the user's Q9 answer)
+- Multi-provider support: **resolved, not open** — the command-file interface is inherently provider-agnostic
+- `deck init` remains dropped (ADR-002)
+
+**Open items carried into planning:**
+- No Maestro logo asset exists in the prototype — required for the default/example theme (see reconciliation report BLOCKER-1)
+- Website output (beyond presentations) is unscoped in every source document — parked as Future

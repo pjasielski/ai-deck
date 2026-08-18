@@ -1,0 +1,10 @@
+---
+alwaysApply: true
+---
+# Maestro Command Dispatch
+
+When the user types a Maestro command in chat, load the corresponding file from `.maestro/commands/` and follow its protocol.
+
+Commands: mae-explore (mex), mae-poc (mpoc), mae-req (mrq), mae-design (mds), mae-plan (mpl), mae-do (mdo), mae-review (mrv), mae-init, sync, decide, status, md
+
+Always read the command file before executing — do not guess the protocol.
