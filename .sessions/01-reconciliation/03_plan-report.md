@@ -15,15 +15,15 @@ Reconciled three sources into `REQUIREMENTS.md` + `DESIGN.md`, then planned a fo
 
 ### M01 sequence
 
-| # | Item | Effort | Depends |
-|---|---|---|---|
-| M01.01 | Repo skeleton | S | — |
-| M01.02 | Port template + scrub brand | M | M01.01 |
-| M01.03 | Theme assets ⏳ blocked | S | M01.01 |
-| M01.04 | Port cosmic-drift background | S | M01.02 |
-| M01.05 | Write `deck-build.md` | M | M01.02, M01.04 |
-| M01.06 | Demo config + output | S | M01.05, M01.03 |
-| M01.07 | README quickstart | S | M01.06 |
+| #      | Item                         | Effort | Depends        |
+| ------ | ---------------------------- | ------ | -------------- |
+| M01.01 | Repo skeleton                | S      | —             |
+| M01.02 | Port template + scrub brand  | M      | M01.01         |
+| M01.03 | Theme assets ⏳ blocked      | S      | M01.01         |
+| M01.04 | Port cosmic-drift background | S      | M01.02         |
+| M01.05 | Write `deck-build.md`      | M      | M01.02, M01.04 |
+| M01.06 | Demo config + output         | S      | M01.05, M01.03 |
+| M01.07 | README quickstart            | S      | M01.06         |
 
 **Critical path:** M01.01 → M01.02 → M01.05 → M01.06 → M01.07 (≈ 2S + 2M + 1S)
 **Parallelizable:** M01.03 alongside M01.02/M01.04
@@ -52,3 +52,11 @@ Reconciled three sources into `REQUIREMENTS.md` + `DESIGN.md`, then planned a fo
 1. Answer DESIGN OQ-6 (default logo) — unblocks M01.03
 2. `/mae-do M01.01` to start the skeleton, or `/mae-do` to run the milestone
 3. After the second developer's feedback, revisit M02 scope before committing to it
+
+---
+
+I noticed that command `deck-draft` is in milestone 2. I need both commands for drafting Markdown and building HTML to be working for another developer to test it out. I'm not sure I understand the plan correctly.
+
+either way, I guess it's fine. I'll just run both milestones today if I have enough tokens. then the developer would be able to test it and give me feedback on what needs to be fixed.
+
+also, I noticed that you have weird numbering when it comes to versions. We have version 0.1 and then 0.5 for some reason. Let's make this make sense: 0.1 -> 0.2 etc
